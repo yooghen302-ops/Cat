@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gym Cat Club</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #383025 0%, #171412 45%, #080808 100%);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 92%;
+  max-width: 480px;
+  margin: auto;
+  padding: 45px 10px;
+}
+
+.logo {
+  color: #f7c66b;
+  letter-spacing: 5px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 38px;
+  font-weight: 900;
+  margin: 25px 0 10px;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  color: #c2b9ad;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.cat-wrapper {
+  margin: 28px auto;
+  position: relative;
+  min-height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gymcat {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  border-radius: 18px;
+  opacity: 0;
+  transform: translateY(120px) scale(.65);
+  transition: opacity .8s ease, transform .9s cubic-bezier(.2,1.5,.5,1);
+  filter: drop-shadow(0 0 20px #f5b84a55);
+}
+
+.gymcat.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  animation: catBounce 2.5s ease-in-out infinite;
+}
+
+@keyframes catBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+button {
+  background: linear-gradient(135deg, #ffe29a, #e7a936);
+  border: none;
+  padding: 17px 27px;
+  border-radius: 40px;
+  color: #17110a;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 25px #e8b64d55;
+  transition: .25s;
+}
+
+button:active {
+  transform: scale(.94);
+}
+
+.message {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transform: translateY(30px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+
+.message.show {
+  opacity: 1;
+  max-height: 700px;
+  transform: translateY(0);
+}
+
+.message h2 {
+  color: #ffd477;
+  font-size: 34px;
+  margin: 15px 0;
+  text-shadow: 0 0 20px #f5bd4d66;
+}
+
+.message p {
+  font-size: 15px;
+  color: #e4ded5;
+  line-height: 1.9;
+  padding: 0 8px;
+}
+
+.highlight {
+  color: #ffd477;
+  font-weight: bold;
+}
+
+.signature {
+  color: #f4c76d;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  margin: 25px 0;
+}
+
+#replay {
+  display: none;
+  margin-top: 15px;
+  background: transparent;
+  color: #f4c76d;
+  border: 1px solid #f4c76d;
+  box-shadow: none;
+}
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  animation: floatUp 3s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-350px) rotate(180deg) scale(1.5);
+  }
+}
+
+.footer {
+  color: #777;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 45px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">THE GYM CAT CLUB</div>
+
+  <h1>HEY CHAMP.</h1>
+
+  <div class="subtitle">
+    Before you start your next postings...<br>
+    Someone has a little motivation for you.
+  </div>
+
+  <div class="cat-wrapper">
+    <img
+      src="gymcat.png"
+      alt="Muscular orange gym cat wearing sunglasses"
+      class="gymcat"
+      id="cat"
+    >
+  </div>
+
+  <div class="subtitle" id="intro">
+    Your personal trainer is getting ready...
+  </div>
+
+  <br>
+
+  <button id="start" onclick="revealCat()">
+    UNLEASH THE GYM CAT
+  </button>
+
+  <div class="message" id="message">
+
+    <h2>YOU GOT THIS!</h2>
+
+    <p>
+      New posting. New challenges. New adventures.
+      <br><br>
+
+      You've made it this far, champ.
+      Don't doubt yourself now.
+      <br><br>
+
+      Keep showing up, keep learning,
+      and give every day your best.
+      <br><br>
+
+      Even on the toughest days,
+      remember how far you've come.
+      <br><br>
+
+      You don't have to be perfect.
+      Just keep improving, one day at a time.
+      <br><br>
+
+      <span class="highlight">
+        NOW GO SMASH THOSE NEXT POSTINGS!
+      </span>
+    </p>
+
+    <div class="signature">
+      STAY STRONG. STAY COOL. MEOW.
+    </div>
+
+    <button id="replay" onclick="replayCat()">
+      SEE THE CAT AGAIN
+    </button>
+
+  </div>
+
+  <div class="footer">
+    YOUR PERSONAL GYM CAT BELIEVES IN YOU.
+  </div>
+
+</div>
+
+<script>
+
+const cat = document.getElementById("cat");
+const message = document.getElementById("message");
+const intro = document.getElementById("intro");
+const start = document.getElementById("start");
+const replay = document.getElementById("replay");
+
+function revealCat() {
+
+  start.style.display = "none";
+
+  cat.classList.add("show");
+
+  intro.innerHTML =
+    "YOUR PERSONAL GYM CAT HAS ARRIVED.";
+
+  setTimeout(() => {
+
+    message.classList.add("show");
+
+    replay.style.display = "inline-block";
+
+    createSparkles();
+
+  }, 1000);
+
+}
+
+function createSparkles() {
+
+  const symbols = ["✦", "✧", "🐾", "★", "✨"];
+
+  for (let i = 0; i < 35; i++) {
+
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "sparkle";
+
+    sparkle.innerHTML =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    sparkle.style.left = Math.random() * 100 + "vw";
+
+    sparkle.style.top =
+      (45 + Math.random() * 50) + "vh";
+
+    sparkle.style.fontSize =
+      (15 + Math.random() * 20) + "px";
+
+    sparkle.style.color = "#ffd477";
+
+    sparkle.style.animationDelay =
+      Math.random() * 1.5 + "s";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => {
+      sparkle.remove();
+    }, 4500);
+
+  }
+
+}
+
+function replayCat() {
+
+  cat.classList.remove("show");
+  message.classList.remove("show");
+
+  replay.style.display = "none";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  setTimeout(() => {
+
+    revealCat();
+
+  }, 700);
+
+}
+
+</script>
+
+</body>
+</html>
